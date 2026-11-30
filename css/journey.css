@@ -1,0 +1,522 @@
+/* ==========================================================================
+   THE COAST BY RAD — 3D journey (starts after the original homepage hero)
+   Default styles = accessible static layout (no JS / no WebGL / reduced motion).
+   [data-mode="immersive"] upgrades it to the sticky, scroll-driven Three.js stage.
+   Immersive palette: deep navy #123744 · sea teal #39777A · sand #F1EADB
+   Immersive type: Cormorant Garamond (editorial) · Jost (labels/body)
+   Static chapters: cream/white · teal accents · Bodoni Moda / DM Sans
+   ========================================================================== */
+
+/* position:sticky is broken by overflow-x:hidden on html/body; clip is visually identical */
+html, body { overflow-x: clip; }
+
+.journey {
+  --j-navy: #123744; --j-teal: #39777a; --j-sand: #f1eadb; --j-coral: #bd7657;
+  --j-ink: #24373b; --j-gray: #627477; --j-gold: #e6c997; --j-deep: #0a1d25;
+  --j-serif: "Cormorant Garamond", "Cormorant", Georgia, "Times New Roman", serif;
+  --j-sans: "Jost", "DM Sans", "Avenir Next", system-ui, sans-serif;
+  position: relative;
+  background: var(--j-deep);
+  color: var(--j-sand);
+}
+
+/* ---------- Static layout (default) ---------- */
+.journey-stage {
+  position: relative;
+  padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 6vw, 6rem);
+  background: linear-gradient(180deg, #0c2631 0%, #123744 55%, #0e2a35 100%);
+}
+.journey-canvas, .journey-vignette, .journey-rail, .journey-progress,
+.journey-skip, .journey-loading { display: none; }
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: center;
+  max-width: 78rem;
+  margin: 0 auto clamp(4rem, 9vw, 8rem);
+}
+.chapter:last-of-type { margin-bottom: 0; }
+.chapter-figs { position: relative; isolation: isolate; display: grid; gap: .9rem; grid-template-columns: 1fr 1fr; }
+.chapter-figs::before {
+  content: ""; position: absolute; z-index: -1; inset: -12% -8%; border-radius: 50%;
+  background: var(--journey-photo-backdrop) center / cover no-repeat;
+  filter: blur(14px) brightness(.84) saturate(.92); opacity: .64; transform: scale(1.04);
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 25%, rgba(0, 0, 0, .85) 48%, transparent 82%);
+  mask-image: radial-gradient(ellipse at center, #000 25%, rgba(0, 0, 0, .85) 48%, transparent 82%);
+}
+.chapter-figs figure { position: relative; z-index: 0; isolation: isolate; margin: 0; overflow: visible; border-radius: 3px; box-shadow: 0 18px 42px rgba(0, 0, 0, .26); }
+.chapter-figs figure:first-child { grid-column: 1 / -1; }
+.chapter-figs img { position: relative; display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; border-radius: 3px; object-fit: cover; }
+.chapter--finale { grid-template-columns: 1fr; text-align: center; }
+.chapter--finale .chapter-figs { order: -1; }
+
+/* ---------- Typography ---------- */
+.chapter-no {
+  display: flex; align-items: baseline; gap: .9rem; margin: 0 0 1.1rem;
+  font: 500 .78rem/1 var(--j-sans); letter-spacing: .32em; text-transform: uppercase; color: var(--j-gold);
+}
+.chapter-no span {
+  font: 400 italic 1.7rem/1 var(--j-serif); letter-spacing: .02em; text-transform: none; color: var(--j-sand); opacity: .9;
+}
+.chapter h2 {
+  margin: 0 0 1.2rem;
+  font: 400 clamp(2.5rem, 5.4vw, 5.2rem)/1 var(--j-serif);
+  letter-spacing: -.012em; color: var(--j-sand); text-wrap: balance;
+}
+.chapter-lead {
+  max-width: 31rem; margin: 0 0 1.6rem;
+  font: 300 clamp(1rem, 1.25vw, 1.12rem)/1.75 var(--j-sans); color: rgba(241, 234, 219, .9);
+}
+.chapter .text-link {
+  position: relative; display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem;
+  font: 500 .78rem/1 var(--j-sans); letter-spacing: .22em; text-transform: uppercase;
+  color: var(--j-gold); text-decoration: none; pointer-events: auto;
+}
+.chapter .text-link::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .55rem; height: 1px;
+  background: currentColor; transform-origin: left; transform: scaleX(.28); transition: transform .45s cubic-bezier(.2, .7, .2, 1);
+}
+.chapter .text-link:hover::after, .chapter .text-link:focus-visible::after { transform: scaleX(1); }
+.chapter .text-link span { transition: transform .35s; }
+.chapter .text-link:hover span { transform: translateX(.3rem); }
+.chapter a:focus-visible, .journey-skip:focus-visible { outline: 2px solid var(--j-gold); outline-offset: 4px; border-radius: 2px; }
+
+.finale-title { font-style: italic; font-weight: 300; font-size: clamp(2.4rem, 6.4vw, 6.4rem); line-height: 1.04; }
+.finale-title span { display: block; }
+.finale-actions { justify-content: center; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+.chapter--finale .btn.ghost { border-color: rgba(241, 234, 219, .7); background: rgba(10, 29, 37, .35); color: var(--j-sand); }
+.chapter--finale .btn.ghost:hover { background: var(--j-sand); color: var(--j-navy); }
+.chapter .btn { pointer-events: auto; }
+
+@media (max-width: 800px), (max-aspect-ratio: 21/20) {
+  .chapter { grid-template-columns: 1fr; }
+  .chapter--finale .chapter-figs { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   IMMERSIVE MODE — sticky stage, scrubbed by GSAP ScrollTrigger
+   ========================================================================== */
+.journey[data-mode="immersive"] { height: var(--journey-height, 1500vh); }
+.journey[data-mode="immersive"] .journey-stage {
+  position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; background: var(--j-deep);
+}
+.journey[data-mode="immersive"] .journey-canvas {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y;
+}
+.journey[data-mode="immersive"] .journey-vignette {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 50% 46%, transparent 52%, rgba(4, 14, 19, .5) 100%),
+    linear-gradient(180deg, rgba(4, 14, 19, .5), transparent 16%, transparent 68%, rgba(4, 14, 19, .58));
+}
+.journey[data-mode="immersive"] .chapter {
+  position: absolute; inset: 0; display: block; max-width: none; margin: 0; padding: 0;
+  pointer-events: none; opacity: 0; visibility: hidden;
+}
+.journey[data-mode="immersive"] .chapter-figs { display: none; }
+.journey[data-mode="immersive"] .chapter-copy {
+  position: absolute; left: clamp(1.4rem, 6vw, 6.5rem); bottom: clamp(4.2rem, 13vh, 8.5rem);
+  width: min(36rem, calc(100% - 2.8rem)); isolation: isolate;
+}
+/* soft dark pool behind copy keeps 4.5:1 contrast over any photo */
+.journey[data-mode="immersive"] .chapter-copy::before {
+  content: ""; position: absolute; z-index: -1; inset: -4rem -5rem -3rem -4rem;
+  background: radial-gradient(closest-side, rgba(6, 20, 27, .72), rgba(6, 20, 27, .46) 55%, transparent);
+  filter: blur(6px);
+}
+.journey[data-mode="immersive"] .chapter h2 { text-shadow: 0 2px 28px rgba(0, 0, 0, .45); }
+.journey[data-mode="immersive"] .chapter-lead { text-shadow: 0 1px 14px rgba(0, 0, 0, .55); }
+
+.journey[data-mode="immersive"] .chapter--finale .chapter-copy {
+  left: 50%; bottom: clamp(3.4rem, 11vh, 7rem); width: min(64rem, calc(100% - 2.8rem)); transform: translateX(-50%); text-align: center;
+}
+.journey[data-mode="immersive"] .chapter--finale .chapter-copy::before { inset: -4rem -8rem -3rem; }
+.journey[data-mode="immersive"] .chapter--finale .chapter-no { justify-content: center; margin-bottom: .8rem; }
+.journey[data-mode="immersive"] .chapter--finale .finale-title { font-size: clamp(2rem, 4.4vw, 4.4rem); margin-bottom: 0; }
+.journey[data-mode="immersive"] .chapter--finale .finale-title span { display: inline; }
+.journey[data-mode="immersive"] .chapter--finale .finale-actions { margin-top: 1.6rem; }
+
+.journey[data-mode="immersive"] .journey-rail {
+  display: flex; flex-direction: column; gap: .95rem; position: absolute; z-index: 3;
+  right: clamp(1.1rem, 2.6vw, 2.4rem); top: 50%; transform: translateY(-50%);
+  margin: 0; padding: 0; list-style: none; text-align: right;
+  font: 500 .75rem/1 var(--j-sans); letter-spacing: .24em; text-transform: uppercase;
+}
+.journey-rail li { position: relative; padding-right: 1.5rem; color: rgba(241, 234, 219, .55); transition: color .5s; }
+.journey-rail li::after {
+  content: ""; position: absolute; right: 0; top: 50%; width: .5rem; height: 1px;
+  background: currentColor; transition: width .5s cubic-bezier(.2, .7, .2, 1);
+}
+.journey-rail li.is-active { color: var(--j-gold); }
+.journey-rail li.is-active::after { width: 1.1rem; }
+
+.journey[data-mode="immersive"] .journey-progress {
+  display: block; position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 2px; background: rgba(241, 234, 219, .14);
+}
+.journey-progress span { display: block; height: 100%; background: var(--j-gold); transform: scaleX(0); transform-origin: left; }
+
+.journey[data-mode="immersive"] .journey-skip {
+  display: inline-flex; align-items: center; position: absolute; z-index: 4; right: 5.6rem;
+  bottom: 1.1rem; min-height: 2.75rem; padding: 0 .2rem; border: 0; background: none; cursor: pointer;
+  font: 500 .75rem/1 var(--j-sans); letter-spacing: .22em; text-transform: uppercase; color: rgba(241, 234, 219, .78);
+  transition: color .3s;
+}
+.journey-skip:hover { color: var(--j-gold); }
+
+.journey[data-mode="immersive"] .journey-loading {
+  display: grid; place-items: center; position: absolute; inset: 0; z-index: 5; pointer-events: none;
+  background: var(--j-deep); color: var(--j-gold); opacity: 0; transition: opacity .8s ease;
+  font: 500 .78rem/1 var(--j-sans); letter-spacing: .32em; text-transform: uppercase;
+}
+.journey[data-mode="immersive"][data-ready="false"] .journey-loading { opacity: 1; }
+
+
+/* title-safe scrim: fades in with each chapter so copy stays readable over any photo */
+.journey[data-mode="immersive"] .chapter::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(5, 17, 23, .86) 0%, rgba(5, 17, 23, .66) 26%, rgba(5, 17, 23, .22) 50%, transparent 64%),
+    linear-gradient(0deg, rgba(5, 17, 23, .55), transparent 40%);
+}
+.journey[data-mode="immersive"] .chapter--finale::before {
+  background: linear-gradient(0deg, rgba(5, 17, 23, .88) 0%, rgba(5, 17, 23, .6) 28%, rgba(5, 17, 23, .12) 50%, transparent 62%);
+}
+.journey[data-mode="immersive"] .journey-rail { text-shadow: 0 1px 10px rgba(0, 0, 0, .8); }
+@media (max-width: 800px), (max-aspect-ratio: 21/20) {
+  .journey[data-mode="immersive"] .chapter::before {
+    background: linear-gradient(0deg, rgba(5, 17, 23, .92) 0%, rgba(5, 17, 23, .72) 34%, rgba(5, 17, 23, .2) 58%, transparent 72%);
+  }
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 21/20) {
+  .journey[data-mode="immersive"] .journey-rail { display: none; }
+  .journey[data-mode="immersive"] .chapter-copy { left: 1.4rem; bottom: 4.6rem; width: calc(100% - 6.2rem); }
+  .journey[data-mode="immersive"] .chapter-copy::before { inset: -3rem -1.4rem -2rem; }
+  .journey[data-mode="immersive"] .chapter h2 { font-size: clamp(2.1rem, 9.5vw, 3rem); margin-bottom: .8rem; }
+  .journey[data-mode="immersive"] .chapter-lead { font-size: .98rem; line-height: 1.6; margin-bottom: .9rem; }
+  .journey[data-mode="immersive"] .chapter--finale .finale-title { font-size: clamp(1.9rem, 8.4vw, 2.8rem); }
+  .journey[data-mode="immersive"] .chapter--finale .finale-title span { display: block; }
+  .journey[data-mode="immersive"] .chapter--finale .chapter-copy { left: 50%; bottom: 8.4rem; width: calc(100% - 2.8rem); }
+  .journey[data-mode="immersive"] .chapter--finale .finale-actions .btn { min-height: 2.7rem; padding: .6rem 1.1rem; font-size: .72rem; }
+  .journey[data-mode="immersive"] .journey-skip { bottom: .9rem; right: 4.8rem; }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .journey[data-mode="immersive"] .chapter h2 { font-size: 2.2rem; }
+  .journey[data-mode="immersive"] .chapter-lead { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chapter .text-link::after, .chapter .text-link span { transition: none; }
+}
+
+
+/* ==========================================================================
+   v2 — dedicated text space, chapter accents, hero-card echo, portal hand-off
+   ========================================================================== */
+.journey { --accent: #e6c997; }
+.journey .chapter-no { color: var(--accent); }
+.journey .chapter .text-link { color: var(--accent); }
+.journey-rail li.is-active { color: var(--accent); }
+
+/* hero dissolve (the original hero fades into the journey's first colours as it scrolls away) */
+.home-dissolve { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
+  background: linear-gradient(180deg, #0a2733, #08202a); }
+
+/* echo of the hero's Café / Stay / Events cards: same photo, same coloured bottom edge */
+.card-echo { display: inline-flex; align-items: flex-end; gap: .75rem; margin: 0 0 1.05rem; }
+.card-echo img { display: block; width: 3.5rem; height: 2.6rem; object-fit: cover; border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, .72); border-bottom: 4px solid var(--accent); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }
+.card-echo i { font: italic 400 1.2rem/1 var(--j-serif); color: var(--j-sand); padding-bottom: .15rem; }
+.card-echo--stay img   { border-bottom-color: #648d8b; }
+.card-echo--cafe img   { border-bottom-color: #b96b52; }
+.card-echo--events img { border-bottom-color: #c2a16a; }
+
+/* rail buttons (accessible, clickable) */
+.journey-rail li button { display: block; margin: -.7rem 0; padding: .7rem 0; border: 0; background: none; cursor: pointer;
+  color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; text-align: right; pointer-events: auto; }
+.journey-rail li button:focus-visible { outline: 2px solid var(--j-gold); outline-offset: 4px; border-radius: 2px; }
+.journey-rail li:hover { color: var(--j-sand); }
+
+/* ---- desktop / landscape: text lives in its own column, the 3D world sits to its right ---- */
+@media (min-width: 801px) and (min-aspect-ratio: 21/20) {
+  .journey[data-mode="immersive"] .chapter-copy,
+  .journey[data-mode="immersive"] .chapter--finale .chapter-copy {
+    left: clamp(1.6rem, 5vw, 6rem); right: auto; bottom: auto; top: 50%;
+    width: min(31vw, 30rem); transform: translateY(-50%); text-align: left;
+  }
+  .journey[data-mode="immersive"] .chapter-copy::before,
+  .journey[data-mode="immersive"] .chapter--finale .chapter-copy::before {
+    inset: -3.5rem -3rem -3.5rem -4rem; background: radial-gradient(closest-side, rgba(6, 20, 27, .58), rgba(6, 20, 27, .3) 62%, transparent);
+  }
+  .journey[data-mode="immersive"] .chapter h2 { font-size: clamp(2.3rem, 3.9vw, 4.4rem); line-height: 1.02; }
+  .journey[data-mode="immersive"] .chapter--finale .finale-title { font-size: clamp(2.1rem, 3.7vw, 4rem); text-align: left; }
+  .journey[data-mode="immersive"] .chapter--finale .finale-title span { display: block; }
+  .journey[data-mode="immersive"] .chapter--finale .chapter-no { justify-content: flex-start; }
+  .journey[data-mode="immersive"] .chapter--finale .finale-actions { justify-content: flex-start; }
+  /* the scrim only needs to cover the text column now, never the photographs */
+  .journey[data-mode="immersive"] .chapter::before,
+  .journey[data-mode="immersive"] .chapter--finale::before {
+    background: linear-gradient(90deg, rgba(5, 17, 23, .72) 0%, rgba(5, 17, 23, .5) 24%, rgba(5, 17, 23, .12) 40%, transparent 48%),
+                linear-gradient(0deg, rgba(5, 17, 23, .4), transparent 28%);
+  }
+}
+@media (min-width: 801px) and (max-width: 1100px) and (min-aspect-ratio: 21/20) {
+  .journey[data-mode="immersive"] .chapter-copy { width: min(34vw, 26rem); }
+  .journey[data-mode="immersive"] .chapter h2 { font-size: clamp(2rem, 4.2vw, 3rem); }
+}
+@media (min-width: 801px) and (min-aspect-ratio: 21/20) {
+  /* compact horizontal chapter rail along the bottom, clear of the copy and the photographs */
+  .journey[data-mode="immersive"] .journey-rail { flex-direction: row; gap: 1.7rem; right: auto; top: auto; left: clamp(1.6rem, 5vw, 6rem);
+    bottom: clamp(1.5rem, 4.5vh, 2.8rem); transform: none; text-align: left; font-size: .66rem; letter-spacing: .2em; }
+  .journey[data-mode="immersive"] .journey-rail li { padding: 0 0 .6rem; text-align: left; }
+  .journey[data-mode="immersive"] .journey-rail li::after { right: auto; left: 0; top: auto; bottom: 0; width: .6rem; }
+  .journey[data-mode="immersive"] .journey-rail li.is-active::after { width: 100%; }
+  .journey-rail li button { text-align: left; margin: -.5rem 0; padding: .5rem 0; }
+  .journey[data-mode="immersive"] .chapter--finale .chapter-copy { width: min(36vw, 34rem); }
+  .journey[data-mode="immersive"] .chapter--finale .finale-title { font-size: clamp(1.9rem, 3.05vw, 3.3rem); }
+  .journey[data-mode="immersive"] .chapter--finale .finale-title span { white-space: nowrap; }
+}
+
+/* Static journey: white and cream backgrounds alternate as the user scrolls. */
+.journey[data-mode="static"] .journey-stage {
+  --j-navy: #26302e;
+  --j-teal: #568b80;
+  --j-ink: #69716e;
+  --j-sand: #f6f5ec;
+  --j-serif: "Bodoni Moda", Georgia, serif;
+  --j-sans: "DM Sans", Arial, sans-serif;
+  padding: 0;
+  background: #fff;
+}
+
+.journey[data-mode="static"] .chapter {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: clamp(4rem, 7vw, 6.5rem) clamp(1.25rem, 6vw, 6rem);
+  background: var(--j-sand);
+  color: var(--j-ink);
+}
+
+.journey[data-mode="static"] .chapter:nth-of-type(even) {
+  background: #fff;
+}
+
+.journey[data-mode="static"] .chapter h2,
+.journey[data-mode="static"] .chapter--finale .finale-title {
+  font-family: var(--j-serif);
+  font-size: clamp(2.15rem, 3.8vw, 3.8rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -.025em;
+  color: var(--j-navy);
+}
+
+.journey[data-mode="static"] .chapter h2 em {
+  color: var(--j-teal);
+  font-style: italic;
+  font-weight: 500;
+}
+
+.journey[data-mode="static"] .chapter-copy {
+  max-width: 34rem;
+}
+
+.journey[data-mode="static"] .chapter-lead {
+  font-family: var(--j-sans);
+  font-size: clamp(.94rem, 1.08vw, 1.04rem);
+  font-weight: 400;
+  line-height: 1.75;
+  color: var(--j-ink);
+}
+
+.journey[data-mode="static"] .chapter-no,
+.journey[data-mode="static"] .chapter-no span {
+  font-family: var(--j-sans);
+  font-size: .68rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter-no {
+  gap: .55rem;
+  margin-bottom: .85rem;
+  text-transform: uppercase;
+}
+
+.journey[data-mode="static"] .chapter-no::before {
+  width: 1.35rem;
+  height: 1px;
+  background: var(--j-teal);
+  content: "";
+}
+
+.journey[data-mode="static"] .chapter-no span {
+  font-family: var(--j-serif);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.journey[data-mode="static"] .chapter .text-link {
+  font-family: var(--j-sans);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter .text-link::after {
+  display: none;
+}
+
+.journey[data-mode="static"] .chapter a:focus-visible {
+  outline-color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .card-echo {
+  display: none;
+}
+
+.journey[data-mode="static"] .chapter .btn:not(.ghost) {
+  border-color: var(--j-teal);
+  background: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter--finale .btn.ghost {
+  border-color: var(--j-teal);
+  background: transparent;
+  color: var(--j-teal);
+}
+
+.journey[data-mode="static"] .chapter--finale {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  text-align: left;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 21/20) {
+  .journey[data-mode="static"] .chapter {
+    gap: 2rem;
+  }
+
+  .journey[data-mode="static"] .chapter--finale {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Static journey picture collages */
+.journey[data-mode="static"] .chapter-figs {
+  display: grid;
+  width: 100%;
+  min-height: clamp(20rem, 36vw, 32rem);
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(12, 1fr);
+  gap: 0;
+  align-self: center;
+}
+
+.journey[data-mode="static"] .chapter-figs::before {
+  display: none;
+}
+
+.journey[data-mode="static"] .chapter-figs figure {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 4px solid #fff;
+  border-radius: 10px;
+  box-shadow: 0 14px 34px rgba(35, 57, 48, .13);
+}
+
+.journey[data-mode="static"] .chapter-figs figure:first-child {
+  grid-column: 1 / 10;
+  grid-row: 1 / 9;
+  z-index: 1;
+}
+
+.journey[data-mode="static"] .chapter-figs figure:nth-child(2) {
+  grid-column: 7 / 13;
+  grid-row: 6 / 12;
+  z-index: 2;
+}
+
+.journey[data-mode="static"] .chapter-figs figure:nth-child(3) {
+  grid-column: 2 / 7;
+  grid-row: 8 / 13;
+  z-index: 3;
+}
+
+.journey[data-mode="static"] .chapter-figs figure:nth-child(4) {
+  grid-column: 8 / 13;
+  grid-row: 9 / 13;
+  z-index: 4;
+}
+
+.journey[data-mode="static"] .chapter-figs figure img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 7px;
+  object-fit: cover;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-copy,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-copy,
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-copy {
+  order: 2;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs,
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs {
+  order: 1;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs figure:first-child,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:first-child,
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs figure:first-child {
+  grid-column: 4 / 13;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs figure:nth-child(2),
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(2),
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs figure:nth-child(2) {
+  grid-column: 1 / 7;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="1"] .chapter-figs figure:nth-child(3),
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(3),
+.journey[data-mode="static"] .chapter[data-chapter="5"] .chapter-figs figure:nth-child(3) {
+  grid-column: 7 / 12;
+}
+
+.journey[data-mode="static"] .chapter--finale .chapter-figs {
+  max-width: none;
+  margin: 0;
+}
+
+@media (max-width: 800px), (max-aspect-ratio: 21/20) {
+  .journey[data-mode="static"] .chapter-figs {
+    min-height: clamp(18rem, 72vw, 28rem);
+  }
+
+  .journey[data-mode="static"] .chapter:nth-of-type(even):not(.chapter--finale) .chapter-copy {
+    order: 1;
+  }
+
+  .journey[data-mode="static"] .chapter:nth-of-type(even):not(.chapter--finale) .chapter-figs {
+    order: 2;
+  }
+
+  .journey[data-mode="static"] .chapter--finale[data-chapter="5"] .chapter-copy {
+    order: 1;
+  }
+
+  .journey[data-mode="static"] .chapter--finale[data-chapter="5"] .chapter-figs {
+    order: 2;
+  }
+}
