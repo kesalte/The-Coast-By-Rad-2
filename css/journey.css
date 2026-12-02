@@ -1,5 +1,5 @@
 /* ==========================================================================
-   THE COAST BY RAD — 3D journey (starts after the original homepage hero)
+   THE COAST BY RAD — 3D journey (starts after the opening homepage banner)
    Default styles = accessible static layout (no JS / no WebGL / reduced motion).
    [data-mode="immersive"] upgrades it to the sticky, scroll-driven Three.js stage.
    Immersive palette: deep navy #123744 · sea teal #39777A · sand #F1EADB
@@ -20,7 +20,7 @@ html, body { overflow-x: clip; }
   color: var(--j-sand);
 }
 
-/* ---------- Static layout (default) ---------- */
+/* This section defines the accessible static journey layout. */
 .journey-stage {
   position: relative;
   padding: clamp(4rem, 9vw, 8rem) clamp(1.25rem, 6vw, 6rem);
@@ -52,7 +52,7 @@ html, body { overflow-x: clip; }
 .chapter--finale { grid-template-columns: 1fr; text-align: center; }
 .chapter--finale .chapter-figs { order: -1; }
 
-/* ---------- Typography ---------- */
+/* This section defines the journey's typography and chapter text styles. */
 .chapter-no {
   display: flex; align-items: baseline; gap: .9rem; margin: 0 0 1.1rem;
   font: 500 .78rem/1 var(--j-sans); letter-spacing: .32em; text-transform: uppercase; color: var(--j-gold);
@@ -120,7 +120,7 @@ html, body { overflow-x: clip; }
   position: absolute; left: clamp(1.4rem, 6vw, 6.5rem); bottom: clamp(4.2rem, 13vh, 8.5rem);
   width: min(36rem, calc(100% - 2.8rem)); isolation: isolate;
 }
-/* soft dark pool behind copy keeps 4.5:1 contrast over any photo */
+/* This section adds a soft dark background behind chapter copy for contrast. */
 .journey[data-mode="immersive"] .chapter-copy::before {
   content: ""; position: absolute; z-index: -1; inset: -4rem -5rem -3rem -4rem;
   background: radial-gradient(closest-side, rgba(6, 20, 27, .72), rgba(6, 20, 27, .46) 55%, transparent);
@@ -212,18 +212,18 @@ html, body { overflow-x: clip; }
 
 
 /* ==========================================================================
-   v2 — dedicated text space, chapter accents, hero-card echo, portal hand-off
+   v2 — dedicated text space, chapter accents, opening-banner card echo, portal hand-off
    ========================================================================== */
 .journey { --accent: #e6c997; }
 .journey .chapter-no { color: var(--accent); }
 .journey .chapter .text-link { color: var(--accent); }
 .journey-rail li.is-active { color: var(--accent); }
 
-/* hero dissolve (the original hero fades into the journey's first colours as it scrolls away) */
+/* Opening banner dissolve (the homepage banner fades into the journey as it scrolls away) */
 .home-dissolve { position: absolute; inset: 0; z-index: 1; opacity: 0; pointer-events: none;
   background: linear-gradient(180deg, #0a2733, #08202a); }
 
-/* echo of the hero's Café / Stay / Events cards: same photo, same coloured bottom edge */
+/* Echo of the homepage banner's Café / Stay / Events cards: same photo and bottom accent */
 .card-echo { display: inline-flex; align-items: flex-end; gap: .75rem; margin: 0 0 1.05rem; }
 .card-echo img { display: block; width: 3.5rem; height: 2.6rem; object-fit: cover; border-radius: 6px;
   border: 1px solid rgba(255, 255, 255, .72); border-bottom: 4px solid var(--accent); box-shadow: 0 8px 20px rgba(0, 0, 0, .35); }

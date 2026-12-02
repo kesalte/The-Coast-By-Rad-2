@@ -14,6 +14,7 @@
 </head>
 <body>
 
+<!-- This section displays the opening coastal animation on the homepage. -->
 <div class="intro-screen" id="siteIntro" aria-hidden="true">
   <svg class="intro-ocean" viewBox="0 0 1440 600" preserveAspectRatio="none">
     <path class="intro-wave intro-wave-back" d="M0 170C180 120 330 205 510 170S830 115 1010 165s280 42 430-5V600H0Z"/>
@@ -27,6 +28,7 @@
   </div>
 </div>
 
+<!-- This section contains the brand, primary navigation, search, and mobile menu. -->
 <header class="site-header">
   <a class="brand" href="#home" aria-label="The Coast by RAD home"><img src="images/brand-logo.png" alt="The Coast by RAD"></a>
   <nav class="site-nav" id="primaryNav" aria-label="Main navigation">
@@ -42,17 +44,17 @@
 </header>
 
 <main>
-  <!-- HOME -->
+  <!-- This section displays the homepage, coastal journey, and guest reviews. -->
   <section class="view" id="home">
     <div class="home">
-      <video class="home-video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="images/hero.jpg" aria-hidden="true">
-        <source src="images/hero-video-ito.mp4" type="video/mp4">
+      <video class="home-video" id="homepageBackgroundVideo" autoplay muted loop playsinline preload="metadata" poster="images/hero.jpg" aria-hidden="true">
+        <source src="images/hero-video.mp4" type="video/mp4">
       </video>
       <div>
-        <p class="hero-eyebrow">San Jose Beach, Talisay</p>
+        <p class="homepage-banner-eyebrow">San Jose Beach, Talisay</p>
         <h1>THE COAST<small>by RAD</small></h1>
         <p class="tag">Rest by the sea &bull; Celebrate by the shore &bull; Savor every moment</p>
-        <div class="actions hero-actions"><a class="btn" href="#beds">Bed &amp; Breakfast</a><a class="btn ghost" href="#menu">Explore the café</a></div>
+        <div class="actions homepage-banner-actions"><a class="btn" href="#beds">Bed &amp; Breakfast</a><a class="btn ghost" href="#menu">Explore the café</a></div>
         <div class="tiles">
           <a class="tile ph" href="#menu"><img src="images/cafe/cafe-03.jpg" alt="The café interior with dining tables and greenery"><span class="tile-title">Café</span><span class="tile-cta">Find out more</span></a>
           <a class="tile ph" href="#beds"><img src="images/feature-tiles/stay-property.jpg" alt="The Coast house and swimming pool"><span class="tile-title">Bed &amp; Breakfast</span><span class="tile-cta">Find out more</span></a>
@@ -117,7 +119,6 @@
           <div class="chapter-copy">
             <p class="chapter-no"><span>06</span>The Coast</p>
             <h2 id="ch-coast" class="finale-title"><span>Rest by the sea.</span> <span>Celebrate <em>by the shore.</em></span> <span><em>Savor every moment.</em></span></h2>
-            <div class="actions finale-actions"><a class="btn" href="#beds">See the rooms</a><a class="btn ghost" href="#events">Plan an event</a><a class="btn ghost" href="#contact">Contact us</a></div>
           </div>
           <div class="chapter-figs"><figure><img src="images/journey/night-terrace-sm.webp" alt="The terrace at night, lit with string lights" loading="lazy" decoding="async"></figure><figure><img src="images/journey/gate-dusk-sm.webp" alt="The gate and Coast by RAD sign beside the beach at dusk" loading="lazy" decoding="async"></figure><figure><img src="images/journey/sign-dusk-sm.webp" alt="The Coast by RAD sign glowing against a dusk sky" loading="lazy" decoding="async"></figure></div>
         </article>
@@ -198,7 +199,7 @@
     </section>
   </section>
 
-  <!-- MENU -->
+  <!-- This section displays café information and featured food. -->
   <section class="view page" id="menu" hidden>
     <h2>Café</h2>
     <p class="lead">Long lunches, sunset cocktails, and coffee worth lingering over—discover a café made for unhurried days beside the sea.</p>
@@ -260,7 +261,7 @@
     </section>
   </section>
 
-  <!-- FULL CAFE MENU -->
+  <!-- This section displays the complete café menu and category tabs. -->
   <section class="view page" id="cafeMenu" hidden>
     <h2>Full Café Menu</h2>
     <p class="lead">Browse the café's food and drinks by category.</p>
@@ -320,7 +321,7 @@
     </section>
   </section>
 
-  <!-- BEDS -->
+  <!-- This section displays room options and the reservation form. -->
   <section class="view page" id="beds" hidden>
     <h2>Bed and Breakfast</h2>
     <p class="lead">Settle into a relaxed room just moments from the shore and start the day with breakfast at the café.</p>
@@ -393,7 +394,7 @@
     </div>
   </section>
 
-  <!-- EVENTS -->
+  <!-- This section displays event options and the event gallery. -->
   <section class="view page" id="events" hidden>
     <h2>Events</h2>
     <p class="lead">From intimate celebrations to milestone gatherings, create a memorable occasion in a bright coastal setting shaped around your guests.</p>
@@ -427,7 +428,7 @@
     </section>
   </section>
 
-  <!-- POLICIES -->
+  <!-- This section displays guest policies in selectable categories. -->
   <section class="view page" id="policies" hidden>
     <a class="policy-back" href="#home" aria-label="Back to home">&larr;</a>
     <h2>Policies &amp; Terms</h2>
@@ -543,7 +544,7 @@
     </div>
   </section>
 
-  <!-- FAQ -->
+  <!-- This section answers frequently asked questions. -->
   <section class="view page" id="faq" hidden>
     <h2>FAQs</h2>
     <details open><summary>What time are check-in and check-out?</summary><p>Check-in is at 2:00 PM and check-out is at 12:00 NN. Early check-in or late check-out depends on availability and may carry a fee.</p></details>
@@ -558,27 +559,27 @@
     <details><summary>Is smoking allowed?</summary><p>Smoking and vaping are not allowed in rooms or enclosed guest areas. Outdoor smoking areas are provided. Quiet hours run from 10:00 PM to 7:00 AM.</p></details>
   </section>
 
-  <!-- ABOUT -->
+  <!-- This section presents the business story and photo gallery. -->
   <section class="view page" id="about" hidden>
-    <section class="about-hero" aria-labelledby="aboutTitle">
-      <div class="about-hero-copy">
+    <section class="about-banner" aria-labelledby="aboutTitle">
+      <div class="about-banner-copy">
         <a class="page-back" href="#home" aria-label="Back to home">&larr;</a>
         <p class="about-kicker"><span>Our story</span><span>San Jose Beach, Talisay</span></p>
         <h2 id="aboutTitle">About <em>Us</em></h2>
-        <p class="about-hero-tagline">A place to slow down, gather, and feel closer to the sea.</p>
-        <p class="about-hero-lead">The Coast by RAD is a beachfront boutique bed and breakfast and caf&eacute; at San Jose Beach, Talisay, Camarines Norte.</p>
-        <a class="about-hero-link" href="#events">Explore the Coast <span aria-hidden="true">&rarr;</span></a>
+        <p class="about-banner-tagline">A place to slow down, gather, and feel closer to the sea.</p>
+        <p class="about-banner-lead">The Coast by RAD is a beachfront boutique bed and breakfast and caf&eacute; at San Jose Beach, Talisay, Camarines Norte.</p>
+        <a class="about-banner-link" href="#events">Explore the Coast <span aria-hidden="true">&rarr;</span></a>
       </div>
-      <div class="about-hero-visual" role="group" aria-label="Scenes from The Coast by RAD">
-        <figure class="about-hero-image about-hero-image--main">
+      <div class="about-banner-visual" role="group" aria-label="Scenes from The Coast by RAD">
+        <figure class="about-banner-image about-banner-image--main">
           <img src="images/journey/terrace-gold-sm.webp" alt="Golden-hour seating beside the sea at The Coast by RAD" loading="eager" decoding="async">
           <figcaption>Slow down by the shore</figcaption>
         </figure>
-        <figure class="about-hero-image about-hero-image--detail">
+        <figure class="about-banner-image about-banner-image--detail">
           <img src="images/journey/sign-dusk-sm.webp" alt="The Coast by RAD sign glowing at dusk" loading="lazy" decoding="async">
         </figure>
-        <div class="about-hero-seal" aria-hidden="true"><span>Rest</span><span>Celebrate</span><span>Savor</span></div>
-        <p class="about-hero-location"><span aria-hidden="true">&bull;</span> Camarines Norte, Philippines</p>
+        <div class="about-banner-seal" aria-hidden="true"><span>Rest</span><span>Celebrate</span><span>Savor</span></div>
+        <p class="about-banner-location"><span aria-hidden="true">&bull;</span> Camarines Norte, Philippines</p>
       </div>
     </section>
     <section class="about-story" aria-labelledby="aboutStoryTitle">
@@ -626,16 +627,16 @@
     </section>
   </section>
 
-  <!-- CONTACT -->
+  <!-- This section provides contact details and the inquiry form. -->
   <section class="view page" id="contact" hidden>
-    <section class="contact-hero" aria-labelledby="contactPageTitle">
-      <div class="contact-hero-copy">
+    <section class="contact-banner" aria-labelledby="contactPageTitle">
+      <div class="contact-banner-copy">
         <a class="page-back" href="#home" aria-label="Back to home">&larr;</a>
         <p class="contact-kicker"><span>Let's connect</span><span>San Jose Beach, Talisay</span></p>
         <h2 id="contactPageTitle">Contact <em>Us</em></h2>
-        <p class="contact-hero-lead">Have a question, planning a visit, or ready to celebrate? We'd love to hear from you.</p>
+        <p class="contact-banner-lead">Have a question, planning a visit, or ready to celebrate? We'd love to hear from you.</p>
       </div>
-      <figure class="contact-hero-photo">
+      <figure class="contact-banner-photo">
         <img src="images/journey/sea-terrace-sm.webp" alt="The Coast by RAD's seaside terrace and beachfront" loading="eager" decoding="async">
         <figcaption>We're here by the sea</figcaption>
       </figure>
@@ -693,8 +694,10 @@
   </section>
 </main>
 
+<!-- This element receives inquiry responses without leaving the current page. -->
 <iframe id="inquiryResponseFrame" name="inquiryResponseFrame" title="Inquiry submission response" hidden></iframe>
 
+<!-- This section provides site-wide search across menu items, rooms, and FAQs. -->
 <div class="search" id="search" hidden>
   <div class="sbox">
     <input id="q" type="search" placeholder="Search the menu, rooms and FAQs" autocomplete="off" aria-label="Search">
@@ -703,6 +706,7 @@
   </div>
 </div>
 
+<!-- This section provides buttons for moving to the top or bottom of the page. -->
 <nav class="scroll-controls" aria-label="Page position">
   <button class="scroll-button scroll-up" type="button" aria-label="Scroll to top" title="Scroll to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
@@ -712,6 +716,7 @@
   </button>
 </nav>
 
+<!-- This section contains business details, navigation, and social media links. -->
 <footer>
   <div class="foot">
     <div class="footer-brand"><img class="foot-logo" src="images/brand-logo.png" alt="The Coast by RAD"><p>A boutique beachfront bed and breakfast café at San Jose Beach, Talisay.</p></div>
