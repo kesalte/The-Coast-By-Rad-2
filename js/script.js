@@ -1,4 +1,3 @@
-// This section stores shared settings and helpers for inquiry forms.
 const src = n => `images/${n}.jpg`;
 const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwrUeEYilqO9j00sy9Fil9dz6cAEjaWgeLGqvwVTQqLqi_w42tHyWL19_XXYY66npBa2A/exec';
 const pendingInquiryRequests = new Map();
@@ -9,9 +8,7 @@ function showInquiryStatus(element, message, isError) {
   element.classList.toggle('is-error', isError);
 }
 
-// This function sends a contact or reservation inquiry through Google Apps Script.
 function submitInquiry(form, values, status, button) {
-  // Stop duplicate submissions while the same button is sending.
   if (button.disabled) return;
   if (!INQUIRY_ENDPOINT) {
     showInquiryStatus(status, 'Online email is not configured yet. Please email business@radventures.ph.', true);
@@ -60,7 +57,6 @@ function submitInquiry(form, values, status, button) {
   postForm.submit();
 }
 
-// This function receives the inquiry result sent by Google Apps Script.
 window.addEventListener('message', event => {
   const result = event.data;
   if (!result || result.type !== 'coastInquiryResult' || typeof result.requestId !== 'string') return;
@@ -79,10 +75,10 @@ window.addEventListener('message', event => {
   );
 });
 
-// This section manages page switching and URL hash navigation.
+/* ---------- Simple page switching (uses the #hash in the address) ---------- */
 const views = [...document.querySelectorAll('.view')];
 const siteIntro = document.getElementById('siteIntro');
-const homepageBackgroundVideo = document.getElementById('homepageBackgroundVideo');
+const heroVideo = document.getElementById('heroVideo');
 let homeGalleryContext = null;
 let aboutGalleryContext = null;
 const siteHeader = document.querySelector('.site-header');
@@ -100,23 +96,19 @@ let updateReviewsCarousel = null;
 const transitionDuration = 1600;
 const routeSwapAt = 800;
 
-// Pause or resume the homepage background video based on the active page and motion settings.
-// This function controls playback of the homepage background video.
-function syncHomepageVideo(viewId) {
-  if (!homepageBackgroundVideo) return;
+function syncHeroVideo(viewId) {
+  if (!heroVideo) return;
   if (viewId !== 'home' || reducedMotion.matches || (siteIntro && !siteIntro.hidden)) {
-    homepageBackgroundVideo.pause();
+    heroVideo.pause();
     return;
   }
 
-  const playback = homepageBackgroundVideo.play();
+  const playback = heroVideo.play();
   if (playback && typeof playback.catch === 'function') {
     playback.catch(error => console.warn('The homepage video could not start.', error));
   }
 }
 
-// Keep the mobile menu button and navigation panel in sync.
-// This function opens or closes the navigation menu on small screens.
 function setMobileNavOpen(open) {
   primaryNav.classList.toggle('is-open', open);
   menuToggle.classList.toggle('is-open', open);
@@ -134,8 +126,6 @@ document.addEventListener('click', e => {
   if (menuToggle.getAttribute('aria-expanded') === 'true' && !siteHeader.contains(e.target)) setMobileNavOpen(false);
 });
 let lastHeaderScrollY = window.scrollY;
-// Change the fixed header style as the visitor scrolls.
-// This function updates the fixed header as the visitor scrolls down or up.
 function updateHeaderOnScroll() {
   const currentScrollY = window.scrollY;
   const isScrollingDown = currentScrollY > lastHeaderScrollY;
@@ -166,7 +156,6 @@ scrollUpButton.addEventListener('click', () => window.scrollTo({ top: 0, behavio
 scrollDownButton.addEventListener('click', () => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }));
 updateScrollButtons();
 
-// Return the currently visible section, also known as the active view.
 function activeViewId() {
   const active = views.find(view => !view.hidden);
   return active ? active.id : null;
@@ -183,8 +172,6 @@ function revertPageGalleryContexts() {
   }
 }
 
-// Switch between hash-based pages and reset the current page layout.
-// This function shows the selected page and hides every other page.
 function route() {
   const id = (location.hash || '#home').slice(1);
   const current = views.find(v => v.id === id) || views[0];
@@ -202,7 +189,7 @@ function route() {
     else link.removeAttribute('aria-current');
   });
   setMobileNavOpen(false);
-  syncHomepageVideo(current.id);
+  syncHeroVideo(current.id);
   window.scrollTo({ top: 0, behavior: 'instant' });
   siteHeader.classList.remove('is-hidden');
   siteHeader.classList.toggle('is-scrolled', current.id !== 'home');
@@ -215,7 +202,6 @@ function route() {
   });
 }
 
-// Compile one stage of the procedural WebGL ocean transition shader.
 function compileTransitionShader(gl, type, source) {
   const shader = gl.createShader(type);
   if (!shader) throw new Error('Could not allocate an ocean transition shader.');
@@ -229,7 +215,6 @@ function compileTransitionShader(gl, type, source) {
   return shader;
 }
 
-// Create the animated ocean overlay used between selected pages.
 function createOceanCompositor() {
   const gl = transitionCanvas.getContext('webgl', { alpha: true, premultipliedAlpha: false, antialias: false });
   if (!gl) throw new Error('WebGL is not available in this browser.');
@@ -398,7 +383,6 @@ function createOceanCompositor() {
   return { gl, program, resolutionUniform, progressUniform, timeUniform };
 }
 
-// Cancel an in-progress page transition and restore normal navigation.
 function cancelPageTransition() {
   transitionToken++;
   if (transitionFrame) cancelAnimationFrame(transitionFrame);
@@ -484,7 +468,6 @@ function shouldAnimateOceanTransition(id) {
     && !(id === 'menu' && activeViewId() === 'cafeMenu');
 }
 
-// Navigate to a page while preserving browser history and optional actions.
 function navigateToView(id, afterRoute) {
   const hash = `#${id}`;
   if (!views.some(view => view.id === id)) return;
@@ -511,7 +494,6 @@ function navigateToView(id, afterRoute) {
   }
 }
 
-// Handle back, forward, and direct hash URL navigation.
 function handleLocationChange() {
   const hash = location.hash;
   if (hash === lastObservedHash) return;
@@ -575,7 +557,7 @@ if (siteIntro) {
       if (event.target === siteIntro && event.animationName === 'intro-exit') {
         siteIntro.hidden = true;
         document.body.classList.remove('is-loading');
-        syncHomepageVideo(activeViewId());
+        syncHeroVideo(activeViewId());
         if (window.ScrollTrigger) requestAnimationFrame(() => window.ScrollTrigger.refresh());
         refreshInitialLayout();
       }
@@ -584,12 +566,12 @@ if (siteIntro) {
       if (siteIntro.hidden) return;
       siteIntro.hidden = true;
       document.body.classList.remove('is-loading');
-      syncHomepageVideo(activeViewId());
+      syncHeroVideo(activeViewId());
       refreshInitialLayout();
     }, 4600);
   }
 }
-homepageBackgroundVideo.addEventListener('error', () => {
+heroVideo.addEventListener('error', () => {
   console.error('The homepage video failed to load; using the poster image instead.');
 });
 addEventListener('load', refreshInitialLayout);
@@ -611,10 +593,10 @@ reducedMotion.addEventListener('change', () => {
     });
     if (updatePage) updatePage();
   }
-  syncHomepageVideo(activeViewId());
+  syncHeroVideo(activeViewId());
 });
 
-// This section stores the café menu, including names, prices, and descriptions.
+/* ---------- Menu data: [name, price, note]. A price can be a number or [hot, iced] ---------- */
 const MENU = {
   "Breakfast": [
     { t: "All-day breakfast", sub: "Each plate comes with rice, eggs and a side.", i: [
@@ -722,7 +704,7 @@ document.getElementById('featuredItems').innerHTML = FEATURED.map(item => {
   </article>`;
 }).join('');
 
-// This section renders the café tabs and selected menu category.
+/* ---------- Menu tabs ---------- */
 const tabs = document.getElementById('tabs');
 const body = document.getElementById('menuBody');
 
@@ -749,7 +731,6 @@ const menuFoodSlides = [...document.querySelectorAll('.menu-food-slide')];
 const menuFoodDots = [...document.querySelectorAll('.menu-food-dot')];
 const menuFoodStatus = document.getElementById('menuFoodStatus');
 let activeMenuFoodSlide = 0;
-// Show the selected photograph in the full-menu carousel.
 function showMenuFoodSlide(index) {
   activeMenuFoodSlide = (index + menuFoodSlides.length) % menuFoodSlides.length;
   menuFoodSlides.forEach((slide, slideIndex) => {
@@ -767,7 +748,7 @@ document.getElementById('menuFoodNext').addEventListener('click', () => showMenu
 menuFoodDots.forEach((dot, index) => dot.addEventListener('click', () => showMenuFoodSlide(index)));
 document.getElementById('viewFullMenu').addEventListener('click', () => navigateToView('cafeMenu'));
 
-// This section stores and renders the available room information.
+/* ---------- Rooms ---------- */
 const ROOMS = [
   { n: "Standard Room", p: 2500, maxGuests: 3, searchMaxGuests: 4, inquiryMaxGuests: 4, extraBed: 500, breakfastFor: 2, g: "3 guests with one extra bed", img: "room-standard", gal: ["room-standard", "tile-beds", "gallery-10", "gallery-09"], f: ["1 double bed", "One extra bed available for ₱500", "4-person inquiries welcome; arrangements need confirmation", "Ensuite bathroom", "Wi-Fi and air conditioning", "Breakfast for 2"] },
   { n: "Family Room", p: 5000, maxGuests: 4, breakfastFor: 4, g: "4 guests", img: "room-family", gal: ["room-family", "gallery-13", "gallery-14", "gallery-11", "gallery-15", "gallery-16"], f: ["1 queen bed and 2 single beds", "Ensuite bathroom", "Wi-Fi and air conditioning", "Breakfast for 4"] },
@@ -804,7 +785,6 @@ const roomNoResults = document.getElementById('roomNoResults');
 let inquiryRoom;
 let inquiryTrigger;
 
-// Convert a JavaScript Date into a browser-friendly YYYY-MM-DD value.
 function localDate(date) {
   const y = date.getFullYear();
   const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -817,7 +797,6 @@ function addDays(date, count) {
   next.setDate(next.getDate() + count);
   return localDate(next);
 }
-// Calculate the stay length in nights for the reservation estimate.
 function countNights(checkIn, checkOut) {
   const [iy, im, id] = checkIn.split('-').map(Number);
   const [oy, om, od] = checkOut.split('-').map(Number);
@@ -1103,7 +1082,6 @@ function refreshInitialLayout() {
   });
 }
 
-// Contact form: require dates and times for room and event inquiries.
 const contactInquiryForm = document.getElementById('contactInquiryForm');
 const contactTopic = contactInquiryForm.elements.namedItem('topic');
 const contactDate = contactInquiryForm.elements.namedItem('preferredDate');
@@ -1137,14 +1115,14 @@ contactInquiryForm.addEventListener('submit', e => {
   }, document.getElementById('contactInquiryStatus'), contactInquiryForm.querySelector('button[type="submit"]'));
 });
 
-// This section builds café and event photo galleries from page attributes.
+/* ---------- Photo mosaics (data-photos="name,name,...") ---------- */
 document.querySelectorAll('.mosaic').forEach(m => {
   const alt = m.classList.contains('event-gallery') ? 'Event venue at The Coast by RAD' : 'The Coast by RAD';
   m.innerHTML = m.dataset.photos.split(',').map(n =>
     `<figure class="ph"><img src="${src(n)}" alt="${alt}" loading="lazy"></figure>`).join('');
 });
 
-// This section adds a banner photograph to each internal page.
+/* ---------- Photo banner at the top of inner pages ---------- */
 const BANNER = { menu: 'cafe/cafe-03', cafeMenu: 'cafe/cafe-01', beds: 'feature-tiles/stay-property', events: 'events/event-02', faq: 'gallery-02' };
 document.querySelectorAll('.page').forEach(p => {
   const w = document.createElement('div');
@@ -1193,8 +1171,6 @@ document.querySelectorAll('.page').forEach(p => {
   p.append(b, w);
 });
 
-// Switch only the selected policy panel while keeping inactive panels hidden.
-// Switch only the selected policy panel while keeping inactive panels hidden.
 const policyTabs = [...document.querySelectorAll('.policy-tabs button')];
 const policyPanels = [...document.querySelectorAll('.policy-panel')];
 policyTabs.forEach(button => button.addEventListener('click', () => {
@@ -1203,7 +1179,7 @@ policyTabs.forEach(button => button.addEventListener('click', () => {
   policyPanels.forEach(panel => { panel.hidden = panel.id !== selectedPanel; });
 }));
 
-// This function opens gallery photographs in a full-page lightbox.
+/* ---------- Click a photo to enlarge it ---------- */
 const lb = document.createElement('div');
 lb.className = 'lb'; lb.hidden = true;
 document.body.append(lb);
@@ -1221,7 +1197,7 @@ function openMenuItem(tab, name) {
   if (li) li.scrollIntoView({ block: 'center' });
 }
 
-// This section opens a room modal containing photographs and amenities.
+/* ---------- Rooms: tap a room to see only its photos ---------- */
 const rm = document.createElement('div');
 rm.className = 'modal'; rm.hidden = true;
 document.body.append(rm);
@@ -1242,7 +1218,7 @@ roomList.addEventListener('click', e => {
   if (e.target.closest('.room-inquire')) openReservationInquiry(ROOMS[index], e.target.closest('.room-inquire'));
 });
 
-// This section builds and filters search results for the whole website.
+/* ---------- Search: menu items, rooms, FAQs and pages ---------- */
 function goDish(tab, n) {
   navigateToView('cafeMenu', () => openMenuItem(tab, n));
 }

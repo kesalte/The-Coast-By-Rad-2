@@ -2,7 +2,7 @@
    THE COAST BY RAD — cinematic 3D scroll journey (v2)
    Real Three.js scene: perspective camera flying down -Z through 18 photographs placed at
    different depths on one straight path, with a calm atmospheric background,
-   choreographed with GSAP + ScrollTrigger. Starts only after the opening homepage banner.
+   choreographed with GSAP + ScrollTrigger. Starts only after the original homepage hero.
 
    Modes
      immersive : full WebGL journey (sticky stage, ~1500vh scroll runway on desktop)
@@ -47,28 +47,28 @@
   var CHAPTERS = [
     { s0: 0,   s1: 50  },   // 01 Arrival
     { s0: 50,  s1: 110 },   // 02 The Property
-    { s0: 110, s1: 166 },   // 03 The Stay      (homepage banner card: Stay)
-    { s0: 166, s1: 230 },   // 04 The Café      (homepage banner card: Café)
-    { s0: 230, s1: 268 },   // 05 The Events    (homepage banner card: Events)
+    { s0: 110, s1: 166 },   // 03 The Stay      (hero card: Stay)
+    { s0: 166, s1: 230 },   // 04 The Café      (hero card: Café)
+    { s0: 230, s1: 268 },   // 05 The Events    (hero card: Events)
     { s0: 268, s1: END }    // 06 The Coast
   ];
   // [top, bottom] sky/sea colours per chapter — each chapter has its own atmosphere
   var PALETTE = [
     ['#0a2733', '#2a6670'],   // arrival: first light over teal water
     ['#0b3a4a', '#2f8a8c'],   // property: clear daylight, turquoise
-    ['#14303a', '#4d7f80'],   // stay: calm sea-teal (homepage banner accent: sea)
-    ['#2a1d18', '#b8714a'],   // café: warm golden coral (homepage banner accent: coral)
+    ['#14303a', '#4d7f80'],   // stay: calm sea-teal (hero card accent: sea)
+    ['#2a1d18', '#b8714a'],   // café: warm golden coral (hero card accent: coral)
     ['#0c2438', '#24506a'],   // events: early-evening blue
     ['#1a1030', '#c4693f']    // coast: sunset
   ];
   var GLOW   = ['#f0d9a8', '#8fd0cb', '#9fcfc9', '#f2b27e', '#e6c997', '#ff9a5a'];
-  // accent colour per chapter. Stay / Café / Events reuse the opening banner cards' bottom-border colours
+  // accent colour per chapter. Stay / Café / Events reuse the hero cards' bottom-border colours
   var ACCENT = ['#e6c997', '#8fc3c0', '#8fc3c0', '#e29a7b', '#e6c997', '#f2b27e'];
   // when each chapter's copy arrives / leaves (in s)
   var TEXT_IN = [[6, 12], [51, 56], [111, 116], [167, 172], [231, 236], [269, 274]];
   var TEXT_OUT = [[34, 42], [96, 103], [152, 159], [214, 221], [254, 261], null];
 
-  // key, s (depth), width, banner(1)
+  // key, s (depth), width, hero(1)
   var SHOTS = [
     // 01 ARRIVAL
     ['sign-sea',        15, 7.6, 1],
@@ -98,7 +98,7 @@
   var HERO_S = [15, 64, 115, 167, 235, 269];
 
   /* pacing: p (0..1 scroll) <-> s (distance). The camera decelerates into every photograph
-     (strongly for each chapter's showcase) so each picture can be appreciated, then glides on. */
+     (strongly for each chapter's hero) so each picture can be appreciated, then glides on. */
   var WELLS = [[3, 0.55]];
   SHOTS.forEach(function (d) { WELLS.push([d[1] - 15, 0.82]); });
   WELLS.push([END - 1, 0.7]);
@@ -467,15 +467,15 @@
       }
     });
 
-    /* hand-off: as the opening homepage banner scrolls away it dissolves into the journey's first colours
+    /* hand-off: as the original hero scrolls away it dissolves into the journey's first colours
        and its video drifts slowly towards the camera. Layout is untouched at scroll 0. */
-    var openingBanner = document.querySelector('.home');
-    if (openingBanner) {
-      var dis = openingBanner.querySelector('.home-dissolve');
-      if (!dis) { dis = document.createElement('i'); dis.className = 'home-dissolve'; dis.setAttribute('aria-hidden', 'true'); openingBanner.insertBefore(dis, openingBanner.firstChild); }
-      handoff = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: openingBanner, start: 'top top', end: 'bottom 22%', scrub: true } });
+    var hero = document.querySelector('.home');
+    if (hero) {
+      var dis = hero.querySelector('.home-dissolve');
+      if (!dis) { dis = document.createElement('i'); dis.className = 'home-dissolve'; dis.setAttribute('aria-hidden', 'true'); hero.insertBefore(dis, hero.firstChild); }
+      handoff = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 22%', scrub: true } });
       handoff.fromTo(dis, { opacity: 0 }, { opacity: .94 }, 0);
-      var hv = openingBanner.querySelector('.home-video');
+      var hv = hero.querySelector('.home-video');
       if (hv) handoff.fromTo(hv, { scale: 1 }, { scale: 1.14 }, 0);
     }
 

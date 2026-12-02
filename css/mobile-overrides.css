@@ -1,4 +1,4 @@
-/* This section improves guest review and policy readability on mobile screens. */
+/* Mobile readability and navigation fixes for Guest Reviews and Policies. */
 @media (max-width: 760px) {
   #home .guest-reviews {
     width: 100%;
