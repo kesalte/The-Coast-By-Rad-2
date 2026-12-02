@@ -494,6 +494,44 @@ html, body { overflow-x: clip; }
   grid-column: 7 / 12;
 }
 
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  min-height: clamp(22rem, 34vw, 30rem);
+  gap: .75rem;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:first-child,
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(2),
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(3),
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(4) {
+  grid-column: auto;
+  grid-row: auto;
+  z-index: 1;
+  border-width: 3px;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(3) {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs figure:nth-child(4) {
+  grid-column: 2;
+  grid-row: 2;
+}
+
 .journey[data-mode="static"] .chapter--finale .chapter-figs {
   max-width: none;
   margin: 0;
@@ -502,6 +540,10 @@ html, body { overflow-x: clip; }
 @media (max-width: 800px), (max-aspect-ratio: 21/20) {
   .journey[data-mode="static"] .chapter-figs {
     min-height: clamp(18rem, 72vw, 28rem);
+  }
+
+  .journey[data-mode="static"] .chapter[data-chapter="3"] .chapter-figs {
+    min-height: clamp(24rem, 90vw, 34rem);
   }
 
   .journey[data-mode="static"] .chapter:nth-of-type(even):not(.chapter--finale) .chapter-copy {
