@@ -72,12 +72,14 @@
   #home .reviews-viewport {
     width: 100%;
     min-width: 0;
-    padding-inline: 9%;
+    padding-inline: 0;
+    border-radius: .5rem;
   }
 
   #home .review-card {
     flex-basis: 100%;
     min-width: 0;
+    border-radius: .5rem;
   }
 
   #home .review-card img {
@@ -87,6 +89,16 @@
 
   #home .reviews-controls {
     flex-wrap: wrap;
+    margin-top: 1.25rem;
+  }
+
+  #home .reviews-track {
+    gap: .75rem;
+  }
+
+  #home .reviews-read-all {
+    min-height: 2.75rem;
+    margin-top: 1.25rem;
   }
 }
 

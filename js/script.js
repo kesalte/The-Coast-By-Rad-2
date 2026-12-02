@@ -1408,6 +1408,28 @@ if (reviewsCarousel) {
     reviewPage += 1;
     renderReviewPage();
   });
+  let reviewTouchStartX = 0;
+  let reviewTouchStartY = 0;
+  reviewsViewport.addEventListener('touchstart', (event) => {
+    const touch = event.changedTouches[0];
+    reviewTouchStartX = touch.clientX;
+    reviewTouchStartY = touch.clientY;
+  }, { passive: true });
+  reviewsViewport.addEventListener('touchend', (event) => {
+    const touch = event.changedTouches[0];
+    const distanceX = touch.clientX - reviewTouchStartX;
+    const distanceY = touch.clientY - reviewTouchStartY;
+    if (Math.abs(distanceX) < 45 || Math.abs(distanceX) <= Math.abs(distanceY)) return;
+    const cardsPerPage = window.matchMedia('(max-width: 640px)').matches ? 1 : 2;
+    const pageCount = Math.ceil(reviewCards.length / cardsPerPage);
+    if (distanceX < 0 && reviewPage < pageCount - 1) {
+      reviewPage += 1;
+      renderReviewPage();
+    } else if (distanceX > 0 && reviewPage > 0) {
+      reviewPage -= 1;
+      renderReviewPage();
+    }
+  }, { passive: true });
   window.addEventListener('resize', renderReviewPage, { passive: true });
   renderReviewPage();
 }
